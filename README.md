@@ -1,11 +1,10 @@
 # ATC Conflict Detection & Resolution
 
-URV MAS practical work 2026-27. Task 2: coordination and preliminary implementation.
+URV MAS practical work 2026-27.
 
-The project proposes a CrewAI flow for analysing an airspace, detecting losses of
-separation and coordinating their resolution. This delivery includes the flow and
-the four crew folders. The agent definitions, tasks and initial tools are also
-included as work started for the next stage.
+The project uses a CrewAI flow for analysing an airspace, detecting losses of
+separation and coordinating their resolution. It includes four crews with agent
+definitions, tasks and supporting tools.
 
 ## Flow
 
@@ -23,8 +22,9 @@ prioritises conflicts. The router has three possible outcomes:
 - `max_iterations_reached`: go to Reporting with the remaining conflicts marked
   as unresolved. The default limit is three resolution passes.
 
-For example, `multi_conflict` is intended to exercise the resolution and recheck
-path, while `separated` exercises the direct path to Reporting.
+The full flow has been demonstrated with `multi_conflict` using the URV LLM.
+This scenario exercises the resolution and recheck path, while `separated`
+exercises the direct path to Reporting.
 
 ## Crews and coordination
 
@@ -49,7 +49,7 @@ The environment is continuous: time, position, speed and altitude are real-value
 and the detector interpolates between waypoints. The route graph and the finite
 set of candidate manoeuvres are simplifications used by our implementation.
 
-## Work already started
+## Tools and scenarios
 
 `engine/` contains the data loader, conflict detector, severity indicators,
 candidate manoeuvres and candidate validation. `tools/atc_tools.py` exposes these
@@ -76,5 +76,4 @@ The course Qwen endpoint requires the URV VPN. `llm.py` keeps the tool-schema
 adjustment used with that endpoint.
 
 The existing checks for loading, detection and candidate validation can be run
-with `python -m unittest discover tests`. Full execution with the LLM remains to
-be checked after this preliminary revision.
+with `python -m unittest discover tests`.
