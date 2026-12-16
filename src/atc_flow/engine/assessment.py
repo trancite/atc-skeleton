@@ -16,7 +16,7 @@ def severity_score(c: Conflict) -> float:
     """0 at the edge of the separation minima, 1 at zero distance in both axes."""
     h = 1.0 - min(c.horizontal_distance_nm / LATERAL_MIN_NM, 1.0)
     v = 1.0 - min(c.vertical_distance_ft / VERTICAL_MIN_FT, 1.0)
-    return round(0.6 * h + 0.4 * v, 3)
+    return round(0.6 * h + 0.4 * v, 3) # weighted average; horizontal breaches are more serious
 
 
 Severity = Literal["low", "medium", "high", "critical"]

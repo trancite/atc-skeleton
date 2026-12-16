@@ -27,8 +27,11 @@ FLIGHT_PLANS_FILE = "flight_plans.json"
 
 def load_scenario(scenario_dir: str | Path) -> Scenario:
     scenario_dir = Path(scenario_dir)
+    # read in graph
     graph = nx.read_graphml(scenario_dir / AIRSPACE_FILE)
 
+    # validate graph by checking if longitude, latitude missing from a node or
+    # distance_nm missing from an edge
     waypoints, edges = [], []
     for node_id, data in graph.nodes(data=True):
         if "latitude" not in data or "longitude" not in data:
@@ -41,6 +44,7 @@ def load_scenario(scenario_dir: str | Path) -> Scenario:
             raise ValueError(f"Edge {source}->{target} missing distance_nm attribute")
         edges.append(Edge(source=source, target=target, distance_nm=data["distance_nm"]))
 
+    # read in aircraft and plan jsons
     aircraft = [
         Aircraft(**a) for a in json.loads((scenario_dir / AIRCRAFT_FILE).read_text())
     ]
