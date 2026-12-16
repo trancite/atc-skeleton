@@ -158,3 +158,14 @@ class ResolutionPlan(BaseModel):
 
     def chosen_maneuvers(self) -> list[Maneuver]:
         return [r.chosen for r in self.resolutions if r.chosen is not None]
+
+
+# --------------------------------------------------------------------------
+# Reporting Crew
+# --------------------------------------------------------------------------
+ClearanceStatus = Literal[
+    "REJECTED (invalid input data)",
+    "NOT CLEARED (unresolved conflict)",
+    "CLEARED WITH AMENDMENT",
+    "CLEARED AS FILED",
+]

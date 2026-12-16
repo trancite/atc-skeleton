@@ -59,6 +59,7 @@ class ATCFlow(Flow[ATCState]):
 
     @router(run_surveillance)
     def route_after_surveillance(self) -> Literal["no_conflicts", "conflicts_found", "max_iterations_reached"]:
+        # if no conflicts or iteration limit hit, we terminate with that reason
         if self.state.conflict_count == 0:
             self.state.termination_reason = "no conflicts remain"
             return "no_conflicts"
@@ -68,6 +69,7 @@ class ATCFlow(Flow[ATCState]):
                 f"{self.state.conflict_count} conflict(s) unresolved"
             )
             return "max_iterations_reached"
+        # conflicts remain and we haven't hit max_iterations, so keep going
         return "conflicts_found"
 
     @router("conflicts_found")

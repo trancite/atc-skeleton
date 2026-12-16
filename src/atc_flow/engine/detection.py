@@ -113,7 +113,7 @@ def _separation_at(traj_a, traj_b, t: float) -> tuple[float, float] | None:
 
 
 def _is_breach(h: float, v: float, lateral: float, vertical: float) -> bool:
-    return h < lateral and v < vertical
+    return h < lateral and v < vertical # strictly below for both, so equal is okay
 
 
 def detect_conflicts(
@@ -128,6 +128,8 @@ def detect_conflicts(
     conflicts: list[Conflict] = []
     for ac1, ac2 in combinations(sorted(trajectories), 2):
         t1, t2 = trajectories[ac1], trajectories[ac2]
+        # collect all possible breaches between these aircraft; we filter them to avoid
+        # redundancy after
         hits = []
         for a0, a1 in zip(t1[:-1], t1[1:]):
             for b0, b1 in zip(t2[:-1], t2[1:]):
