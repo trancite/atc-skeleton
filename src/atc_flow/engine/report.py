@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 from atc_flow import workspace as ws
+from atc_flow.models import ConflictAssessment, FlightPlan, Scenario
 
 
-def clearance_status() -> dict[str, str]:
-    scenario = ws.load_scenario()
+def clearance_status(
+    # Gives per-aircraft clearance statuses
+    scenario: Scenario, final_plans: list[FlightPlan], last: ConflictAssessment | None
+) -> dict[str, str]:
     original = {p.aircraft_id: p for p in scenario.flight_plans}
-    final = {p.aircraft_id: p for p in ws.load_plans()}
-    last = ws.load_conflicts() if ws.latest_iteration() else None
+    final = {p.aircraft_id: p for p in final_plans}
     in_conflict = {a for c in (last.conflicts if last else []) for a in (c.aircraft_1, c.aircraft_2)}
 
     status = {}
@@ -27,9 +29,13 @@ def clearance_status() -> dict[str, str]:
 
 def collect_run() -> dict:
     scenario = ws.load_scenario()
+    final_plans = ws.load_plans()
+    # fill list of iterations of conflict resolution
     passes = []
+    last = None
     for n in range(1, ws.latest_iteration() + 1):
-        entry = {"iteration": n, "conflicts": ws.load_conflicts(n).conflicts}
+        last = ws.load_conflicts(n)
+        entry = {"iteration": n, "conflicts": last.conflicts}
         if ws.resolutions_path(n).exists():
             entry["resolutions"] = ws.load_resolutions(n).resolutions
         passes.append(entry)
@@ -41,6 +47,6 @@ def collect_run() -> dict:
         "filed_flight_plans": scenario.flight_plans,
         "data_issues": scenario.issues,
         "passes": passes,
-        "final_flight_plans": ws.load_plans(),
-        "clearance": clearance_status(),
+        "final_flight_plans": final_plans,
+        "clearance": clearance_status(scenario, final_plans, last),
     }

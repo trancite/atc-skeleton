@@ -113,7 +113,7 @@ def _separation_at(traj_a, traj_b, t: float) -> tuple[float, float] | None:
 
 
 def _is_breach(h: float, v: float, lateral: float, vertical: float) -> bool:
-    return h < lateral and v < vertical
+    return h < lateral and v < vertical # strictly below for both, so equal is okay
 
 
 def detect_conflicts(
